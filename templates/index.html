@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+</head>
+<body>
+    <h1>Predict Customer Churn</h1>
+    <form method="post">
+        Age: <input type="number" name="age"><br>
+        Plan: 
+        <select name="plan">
+            <option value="Basic">Basic</option>
+            <option value="Standard">Standard</option>
+            <option value="Premium">Premium</option>
+        </select><br>
+        Usage: <input type="number" name="usage"><br>
+        Monthly Charges: <input type="number" name="monthly" step="0.01"><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction is not none %}
+        <h2>Churn Probability: {{ prediction*100|round(2) }}%</h2>
+    {% endif %}
+</body>
+</html>
